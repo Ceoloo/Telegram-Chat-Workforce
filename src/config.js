@@ -36,11 +36,27 @@ loadEnvFile(path.join(ROOT_DIR, '.env'));
 
 const env = process.env;
 
+/** Strip a trailing slash so `${publicUrl}/path` never doubles up. */
+function normalizeUrl(url) {
+  return String(url || '').replace(/\/+$/, '');
+}
+
+const dataDir = env.DATA_DIR ? path.resolve(env.DATA_DIR) : path.join(ROOT_DIR, 'data');
+
 export const config = {
   port: parseInt(env.PORT || '3000', 10),
-  publicUrl: env.PUBLIC_URL || `http://localhost:${env.PORT || '3000'}`,
-  dataDir: path.join(ROOT_DIR, 'data'),
-  dbPath: path.join(ROOT_DIR, 'data', 'workforce.sqlite'),
+  // PUBLIC_URL wins; several PaaS hosts inject their own public URL var, so
+  // fall back to those to keep webhook deploys zero-config.
+  publicUrl: normalizeUrl(
+    env.PUBLIC_URL ||
+      env.RENDER_EXTERNAL_URL ||
+      (env.FLY_APP_NAME && `https://${env.FLY_APP_NAME}.fly.dev`) ||
+      (env.RAILWAY_PUBLIC_DOMAIN && `https://${env.RAILWAY_PUBLIC_DOMAIN}`) ||
+      `http://localhost:${env.PORT || '3000'}`,
+  ),
+  // DATA_DIR lets a host mount a persistent disk anywhere (e.g. /var/data).
+  dataDir,
+  dbPath: path.join(dataDir, 'workforce.sqlite'),
 
   telegram: {
     token: env.TELEGRAM_BOT_TOKEN || '',
