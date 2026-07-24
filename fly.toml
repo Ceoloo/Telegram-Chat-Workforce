@@ -1,0 +1,44 @@
+# One-command deploy to Fly.io (https://fly.io) using the Dockerfile.
+# Fly gives every app an HTTPS URL at https://<app>.fly.dev, which the app
+# detects via FLY_APP_NAME to register the Telegram webhook automatically.
+#
+#   fly launch --copy-config --now      # first deploy (creates the app + volume)
+#   fly secrets set TELEGRAM_BOT_TOKEN=123456:your-token
+#   fly secrets set SECRET_KEY=$(openssl rand -hex 24) TELEGRAM_WEBHOOK_SECRET=$(openssl rand -hex 16)
+#   fly deploy                          # picks up secrets, registers the webhook
+#
+app = "telegram-chat-workforce"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  TELEGRAM_MODE = "webhook"
+  MODEL_PROVIDER = "mock"
+  DATA_DIR = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"   # keep alive so the webhook is always reachable
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.checks]
+    [http_service.checks.health]
+      method = "get"
+      path = "/api/health"
+      interval = "30s"
+      timeout = "5s"
+      grace_period = "8s"
+
+# Persistent SQLite storage. Create with: fly volumes create data --size 1
+[[mounts]]
+  source = "data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

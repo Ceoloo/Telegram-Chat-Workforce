@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telegram Chat Workforce</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">🤖</span>
+        <div>
+          <div class="brand-name">Chat Workforce</div>
+          <div class="brand-sub" id="ws-name">Demo Workspace</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <button data-view="overview" class="active">📊 Overview</button>
+        <button data-view="inbox">💬 Inbox</button>
+        <button data-view="workforce">👥 Workforce</button>
+        <button data-view="knowledge">📚 Knowledge</button>
+        <button data-view="products">🛍️ Products</button>
+        <button data-view="approvals">✅ Approvals</button>
+        <button data-view="simulator">🧪 Simulator</button>
+        <button data-view="audit">📜 Audit</button>
+        <button data-view="telegram">🔌 Telegram</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="provider-badge" class="pill">model: …</span>
+        <span id="tg-badge" class="pill">telegram: …</span>
+      </div>
+    </aside>
+    <main id="main">
+      <div class="loading">Loading…</div>
+    </main>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

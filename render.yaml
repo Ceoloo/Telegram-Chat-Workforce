@@ -1,0 +1,40 @@
+# One-click deploy to Render (https://render.com).
+# Render provides an automatic public HTTPS URL (RENDER_EXTERNAL_URL), which the
+# app reads to register the Telegram webhook — no manual URL wiring needed.
+#
+# Deploy: push this repo, then in Render choose "New +" → "Blueprint" and pick it.
+# After the first deploy, set the TELEGRAM_BOT_TOKEN secret in the dashboard.
+services:
+  - type: web
+    name: telegram-chat-workforce
+    runtime: node
+    plan: free
+    # Nothing to build — zero dependencies.
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_MODE
+        value: webhook
+      - key: MODEL_PROVIDER
+        value: mock
+      - key: DATA_DIR
+        value: /var/data
+      # Set your BotFather token in the Render dashboard (kept out of git).
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      # Optional: switch to a live LLM by setting these in the dashboard.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Auto-generated secrets.
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DASHBOARD_TOKEN
+        generateValue: true
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

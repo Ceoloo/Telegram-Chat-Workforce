@@ -1,0 +1,17 @@
+.git
+node_modules
+data
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+logs
+*.log
+.DS_Store
+.idea
+.vscode
+test
+Dockerfile
+docker-compose.yml
+.dockerignore

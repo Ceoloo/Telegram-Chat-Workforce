@@ -1,0 +1,31 @@
+# Telegram Chat Workforce — webhook deployment.
+#
+# Reads secrets from .env (git-ignored). For webhook mode you need a public
+# HTTPS URL that forwards to this container — set PUBLIC_URL accordingly. See
+# DEPLOY.md for the reverse-proxy / tunnel options.
+services:
+  workforce:
+    build: .
+    image: telegram-chat-workforce
+    container_name: telegram-chat-workforce
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      # Container listens on 3000 internally regardless of host PORT mapping.
+      PORT: "3000"
+      TELEGRAM_MODE: "webhook"
+      DATA_DIR: "/app/data"
+    volumes:
+      - workforce-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 8s
+
+volumes:
+  workforce-data:

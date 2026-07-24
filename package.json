@@ -1,0 +1,28 @@
+{
+  "name": "telegram-chat-workforce",
+  "version": "0.1.0",
+  "description": "White-label Telegram AI Workforce SaaS — one bot, an invisible supervisor and multiple configurable virtual agents, managed from a visual dashboard.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --no-warnings src/index.js",
+    "dev": "node --experimental-sqlite --no-warnings --watch src/index.js",
+    "seed": "node --experimental-sqlite --no-warnings src/db/seed.js",
+    "simulate": "node --experimental-sqlite --no-warnings scripts/simulate.js",
+    "set-webhook": "node --experimental-sqlite --no-warnings scripts/set-webhook.js",
+    "test": "node --experimental-sqlite --no-warnings --test 'test/**/*.test.js'"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "ai",
+    "agents",
+    "workforce",
+    "saas",
+    "customer-support",
+    "sales"
+  ],
+  "license": "MIT"
+}
